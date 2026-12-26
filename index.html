@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GEM_CAPTAIN_IR | فروشگاه جم فری فایر</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;700;800;900&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Vazirmatn', 'Inter', 'sans-serif'],
+          },
+          colors: {
+            obsidian: '#090b12',
+            surface: '#111624',
+            card: '#161c2e',
+            accent: '#ff6b00',
+            accentGlow: '#ff9a00',
+            cyanNeon: '#00e5ff',
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    html, body {
+      font-family: 'Vazirmatn', sans-serif;
+      background-color: #090b12;
+      color: #f8fafc;
+      overflow-x: hidden;
+    }
+
+    .gaming-bg {
+      background-image:
+        radial-gradient(circle at 15% 15%, rgba(255, 107, 0, 0.16), transparent 40%),
+        radial-gradient(circle at 85% 25%, rgba(0, 229, 255, 0.12), transparent 42%),
+        linear-gradient(to bottom, #090b12, #0d1220 55%, #090b12);
+    }
+
+    .glass-card {
+      background: linear-gradient(160deg, rgba(26, 34, 56, 0.88), rgba(14, 19, 34, 0.94));
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      box-shadow: 0 18px 40px -18px rgba(0, 0, 0, 0.75);
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .glass-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(255, 107, 0, 0.45);
+      box-shadow: 0 22px 48px -18px rgba(255, 107, 0, 0.28);
+    }
+
+    .btn-fire {
+      background: linear-gradient(135deg, #ff6b00 0%, #ff9900 100%);
+      box-shadow: 0 8px 22px -6px rgba(255, 107, 0, 0.55);
+      transition: transform 0.18s ease, filter 0.18s ease;
+    }
+
+    .btn-fire:hover {
+      filter: brightness(1.08);
+      transform: translateY(-1px);
+    }
+
+    .btn-fire:active {
+      transform: translateY(1px);
+    }
+
+    .drawer-backdrop {
+      background: rgba(3, 5, 11, 0.74);
+      backdrop-filter: blur(6px);
+    }
+  </style>
+</head>
+<body class="gaming-bg min-h-screen antialiased selection:bg-orange-500/30 selection:text-orange-200">
+  <!-- Top Header -->
+  <header class="sticky top-0 z-40 border-b border-white/10 bg-slate-950/80 backdrop-blur-xl">
+    <div class="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-3.5 sm:px-6">
+      <div class="flex items-center gap-3">
+        <div class="flex h-11 w-11 items-center justify-center rounded-2xl bg-gradient-to-br from-orange-500 to-amber-400 text-slate-950 shadow-lg shadow-orange-500/30">
+          <!-- Inline SVG Gem Emblem -->
+          <svg class="h-6 w-6" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 2L3.5 9.2 12 22l8.5-12.8L12 2zm0 3.2l4.8 4H7.2L12 5.2zM6.4 11.2h11.2L12 19l-5.6-7.8z"/>
+          </svg>
+        </div>
+        <div>
+          <h1 class="text-base font-black tracking-wide text-white sm:text-lg">GEM_CAPTAIN_IR</h1>
+          <p class="text-xs text-slate-400">فروشگاه سریع جم و آیتم فری فایر</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 sm:gap-3">
+        <a
+          href="#support"
+          class="hidden rounded-xl border border-cyan-400/30 bg-cyan-500/10 px-3.5 py-2 text-xs font-bold text-cyan-300 transition hover:bg-cyan-500/20 sm:inline-flex"
+        >
+          پشتیبانی آنلاین
+        </a>
+
+        <button
+          id="openCartBtn"
+          type="button"
+          class="relative inline-flex items-center gap-2 rounded-xl border border-orange-400/40 bg-orange-500/15 px-3.5 py-2 text-xs font-bold text-orange-200 transition hover:bg-orange-500/25 sm:text-sm"
+          aria-label="باز کردن سبد خرید"
+        >
+          <svg class="h-5 w-5 text-orange-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/>
+          </svg>
+          <span>سبد خرید</span>
+          <span
+            id="cartCountBadge"
+            class="inline-flex h-5 min-w-[1.25rem] items-center justify-center rounded-full bg-orange-500 px-1.5 text-[11px] font-black text-slate-950"
+          >
+            0
+          </span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="mx-auto max-w-7xl px-4 pt-8 pb-6 sm:px-6 sm:pt-12">
+    <div class="relative overflow-hidden rounded-3xl border border-white/10 bg-gradient-to-l from-orange-500/15 via-slate-900/90 to-cyan-500/10 p-6 sm:p-10">
+      <div class="max-w-2xl space-y-4">
+        <div class="inline-flex items-center gap-2 rounded-full border border-orange-400/30 bg-orange-500/10 px-3.5 py-1 text-xs font-bold text-orange-300">
+          <span class="h-2 w-2 rounded-full bg-emerald-400 animate-pulse"></span>
+          تحویل سریع با UID • تضمین اصالت جم
+        </div>
+        <h2 class="text-2xl font-black leading-tight text-white sm:text-4xl">
+          شارژ جم <span class="text-transparent bg-clip-text bg-gradient-to-l from-orange-400 to-amber-200">فری فایر</span> با بهترین قیمت
+        </h2>
+        <p class="text-sm leading-relaxed text-slate-300 sm:text-base">
+          پکیج‌های جم، ممبرشیپ هفتگی و ماهانه و بوی پس را انتخاب کنید. پس از افزودن به سبد، هزینه را پرداخت کرده و رسید را برای پشتیبانی ارسال نمایید.
+        </p>
+
+        <!-- Player UID Quick Input -->
+        <div class="flex flex-col gap-2.5 pt-2 sm:flex-row sm:items-center">
+          <label for="playerUidInput" class="sr-only">شناسه کاربری UID</label>
+          <input
+            id="playerUidInput"
+            type="text"
+            inputmode="numeric"
+            placeholder="شناسه کاربری (UID) اکانت فری فایر را وارد کنید..."
+            class="w-full rounded-2xl border border-white/15 bg-slate-950/80 px-4 py-3 text-sm text-white placeholder-slate-500 outline-none transition focus:border-orange-400 sm:max-w-sm"
+          />
+          <button
+            id="saveUidBtn"
+            type="button"
+            class="rounded-2xl border border-white/15 bg-white/10 px-5 py-3 text-sm font-bold text-white transition hover:bg-white/15"
+          >
+            ثبت UID
+          </button>
+        </div>
+        <p id="uidStatus" class="text-xs text-emerald-400 hidden"></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Filter Tabs -->
+  <section class="mx-auto max-w-7xl px-4 py-3 sm:px-6">
+    <div class="flex flex-wrap items-center justify-between gap-3">
+      <div class="flex flex-wrap items-center gap-2" id="categoryTabs">
+        <button data-category="all" class="category-btn rounded-xl bg-orange-500 px-4 py-2 text-xs font-extrabold text-slate-950 sm:text-sm">همه پکیج‌ها</button>
+        <button data-category="gems" class="category-btn rounded-xl border border-white/10 bg-slate-900/80 px-4 py-2 text-xs font-bold text-slate-300 hover:border-orange-400/40 sm:text-sm">جم معمولی</button>
+        <button data-category="membership" class="category-btn rounded-xl border border-white/10 bg-slate-900/80 px-4 py-2 text-xs font-bold text-slate-300 hover:border-orange-400/40 sm:text-sm">ممبرشیپ و بوی پس</button>
+      </div>
+      <span class="text-xs text-slate-400">قیمت‌ها به تومان</span>
+    </div>
+  </section>
+
+  <!-- Products Grid -->
+  <main class="mx-auto max-w-7xl px-4 pt-2 pb-14 sm:px-6">
+    <div id="productsGrid" class="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4"></div>
+  </main>
+
+  <!-- Payment & Support Guide Section -->
+  <section id="support" class="mx-auto max-w-7xl px-4 pb-16 sm:px-6">
+    <div class="rounded-3xl border border-white/10 bg-slate-900/70 p-6 sm:p-8">
+      <div class="flex flex-col justify-between gap-6 lg:flex-row lg:items-center">
+        <div class="space-y-2 max-w-2xl">
+          <h3 class="text-lg font-black text-white sm:text-xl">مراحل تکمیل سفارش و پشتیبانی</h3>
+          <p class="text-sm leading-relaxed text-amber-200/95">
+            بعد از انتخاب گزینه افزودن به سبد لطفا هزینه جم را پرداخت کرده و به پشتیبانی ارسال کنید.
+          </p>
+          <p class="text-xs leading-relaxed text-slate-400">
+            پس از پرداخت، تصویر فیش واریزی به همراه UID اکانت را در گفت‌وگوی پشتیبانی ارسال کنید تا شارژ در کوتاه‌ترین زمان انجام شود.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap gap-3">
+          <button
+            type="button"
+            data-action="copy-card"
+            class="rounded-2xl border border-white/15 bg-white/10 px-5 py-3 text-sm font-bold text-white transition hover:bg-white/15"
+          >
+            کپی شماره کارت پرداخت
+          </button>
+          <a
+            href="https://t.me/GEM_CAPTAIN_IR"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-fire inline-flex items-center justify-center rounded-2xl px-6 py-3 text-sm font-black text-slate-950"
+          >
+            ارسال رسید به پشتیبانی
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Toast Notification -->
+  <div
+    id="toast"
+    class="pointer-events-none fixed bottom-5 left-1/2 z-50 -translate-x-1/2 translate-y-4 opacity-0 rounded-2xl border border-orange-400/40 bg-slate-900/95 px-5 py-3 text-xs font-bold text-white shadow-2xl transition-all duration-300 sm:text-sm"
+    role="status"
+    aria-live="polite"
+  ></div>
+
+  <!-- Cart Drawer Backdrop -->
+  <div id="cartBackdrop" class="drawer-backdrop fixed inset-0 z-50 hidden"></div>
+
+  <!-- Cart Drawer -->
+  <aside
+    id="cartDrawer"
+    class="fixed top-0 left-0 z-50 flex h-full w-full max-w-md -translate-x-full flex-col border-r border-white/10 bg-slate-950 shadow-2xl transition-transform duration-300"
+    aria-label="سبد خرید"
+  >
+    <div class="flex items-center justify-between border-b border-white/10 px-5 py-4">
+      <div class="flex items-center gap-2">
+        <h2 class="text-base font-black text-white">سبد خرید شما</h2>
+        <span id="drawerCount" class="rounded-full bg-orange-500/20 px-2.5 py-0.5 text-xs font-bold text-orange-300">0 آیتم</span>
+      </div>
+      <button
+        id="closeCartBtn"
+        type="button"
+        class="rounded-xl border border-white/10 p-2 text-slate-300 transition hover:bg-white/10 hover:text-white"
+        aria-label="بستن سبد خرید"
+      >
+        <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+        </svg>
+      </button>
+    </div>
+
+    <div id="cartItemsContainer" class="flex-1 space-y-3 overflow-y-auto px-5 py-4"></div>
+
+    <div class="space-y-3 border-t border-white/10 bg-slate-900/80 px-5 py-4">
+      <div class="rounded-2xl border border-amber-400/30 bg-amber-500/10 px-3.5 py-2.5 text-xs leading-relaxed text-amber-200">
+        بعد از انتخاب گزینه افزودن به سبد لطفا هزینه جم را پرداخت کرده و به پشتیبانی ارسال کنید.
+      </div>
+
+      <div class="flex items-center justify-between text-sm">
+        <span class="text-slate-400">جمع کل:</span>
+        <span id="cartTotalPrice" class="text-lg font-black text-orange-400">۰ تومان</span>
+      </div>
+
+      <div class="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+        <button
+          id="copyOrderSummaryBtn"
+          type="button"
+          class="rounded-2xl border border-white/15 bg-white/10 px-4 py-3 text-xs font-bold text-white transition hover:bg-white/15"
+        >
+          کپی متن سفارش
+        </button>
+        <a
+          id="supportCheckoutLink"
+          href="https://t.me/GEM_CAPTAIN_IR"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn-fire flex items-center justify-center rounded-2xl px-4 py-3 text-xs font-black text-slate-950"
+        >
+          پرداخت و ارسال به پشتیبانی
+        </a>
+      </div>
+    </div>
+  </aside>
+
+  <script>
+    // Product catalog for Free Fire gems and passes
+    const PRODUCTS = [
+      { id: 'gem-110', name: '۱۱۰ جم فری فایر', category: 'gems', price: 145000, tag: 'اقتصادی', gems: '110 💎' },
+      { id: 'gem-231', name: '۲۳۱ جم فری فایر', category: 'gems', price: 295000, tag: 'پرفروش', gems: '231 💎' },
+      { id: 'gem-583', name: '۵۸۳ جم فری فایر', category: 'gems', price: 725000, tag: 'محبوب', gems: '583 💎' },
+      { id: 'gem-1188', name: '۱۱۸۸ جم فری فایر', category: 'gems', price: 1440000, tag: 'ویژه', gems: '1,188 💎' },
+      { id: 'gem-2420', name: '۲۴۲۰ جم فری فایر', category: 'gems', price: 2890000, tag: 'حرفه‌ای', gems: '2,420 💎' },
+      { id: 'mem-weekly', name: 'ممبرشیپ هفتگی', category: 'membership', price: 260000, tag: 'به‌صرفه', gems: 'Weekly' },
+      { id: 'mem-monthly', name: 'ممبرشیپ ماهانه', category: 'membership', price: 1180000, tag: 'VIP', gems: 'Monthly' },
+      { id: 'booyah-pass', name: 'بوی پس فصل جدید', category: 'membership', price: 490000, tag: 'فصلی', gems: 'Pass' },
+    ];
+
+    const HELPER_NOTE = 'بعد از انتخاب گزینه افزودن به سبد لطفا هزینه جم را پرداخت کرده و به پشتیبانی ارسال کنید.';
+    const CARD_NUMBER = '6037-9975-0000-1234';
+
+    let activeCategory = 'all';
+    let cart = [];
+    let playerUid = '';
+
+    // Load persisted state safely
+    try {
+      const savedCart = localStorage.getItem('gem_captain_cart');
+      const savedUid = localStorage.getItem('gem_captain_uid');
+      if (savedCart) cart = JSON.parse(savedCart);
+      if (savedUid) playerUid = savedUid;
+    } catch (err) {
+      console.error('Error reading localStorage:', err);
+    }
+
+    const formatToman = (amount) => `${new Intl.NumberFormat('fa-IR').format(amount)} تومان`;
+
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      toast.textContent = message;
+      toast.classList.remove('opacity-0', 'translate-y-4');
+      toast.classList.add('opacity-100', 'translate-y-0');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => {
+        toast.classList.remove('opacity-100', 'translate-y-0');
+        toast.classList.add('opacity-0', 'translate-y-4');
+      }, 2800);
+    }
+
+    function saveCart() {
+      try {
+        localStorage.setItem('gem_captain_cart', JSON.stringify(cart));
+      } catch (err) {
+        console.error('Error saving cart:', err);
+      }
+    }
+
+    function renderProducts() {
+      const grid = document.getElementById('productsGrid');
+      const filtered = activeCategory === 'all'
+        ? PRODUCTS
+        : PRODUCTS.filter((p) => p.category === activeCategory);
+
+      grid.innerHTML = filtered.map((product) => `
+        <article class="glass-card flex flex-col justify-between rounded-3xl p-5">
+          <div>
+            <div class="mb-4 flex items-center justify-between gap-2">
+              <span class="rounded-full border border-orange-400/30 bg-orange-500/10 px-3 py-1 text-[11px] font-bold text-orange-300">
+                ${product.tag}
+              </span>
+              <span class="rounded-xl bg-white/5 px-2.5 py-1 text-xs font-extrabold text-cyan-300">
+                ${product.gems}
+              </span>
+            </div>
+
+            <div class="mb-4 flex h-24 items-center justify-center rounded-2xl border border-white/5 bg-gradient-to-br from-orange-500/15 via-slate-900 to-cyan-500/10">
+              <svg class="h-11 w-11 text-orange-400 drop-shadow" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12 2L3.5 9.2 12 22l8.5-12.8L12 2zm0 3.2l4.8 4H7.2L12 5.2zM6.4 11.2h11.2L12 19l-5.6-7.8z"/>
+              </svg>
+            </div>
+
+            <h3 class="text-base font-black text-white">${product.name}</h3>
+            <p class="mt-1 text-sm font-extrabold text-orange-400">${formatToman(product.price)}</p>
+          </div>
+
+          <div class="mt-5 space-y-2.5">
+            <button
+              type="button"
+              data-add-id="${product.id}"
+              class="btn-fire w-full rounded-2xl px-4 py-3 text-sm font-black text-slate-950"
+            >
+              افزودن به سبد
+            </button>
+            <p class="rounded-xl border border-amber-400/20 bg-amber-500/5 px-3 py-2 text-center text-[11px] leading-relaxed text-amber-200/90">
+              ${HELPER_NOTE}
+            </p>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function renderCart() {
+      const container = document.getElementById('cartItemsContainer');
+      const badge = document.getElementById('cartCountBadge');
+      const drawerCount = document.getElementById('drawerCount');
+      const totalEl = document.getElementById('cartTotalPrice');
+
+      const totalCount = cart.reduce((sum, item) => sum + item.qty, 0);
+      const totalPrice = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+
+      badge.textContent = new Intl.NumberFormat('fa-IR').format(totalCount);
+      drawerCount.textContent = `${new Intl.NumberFormat('fa-IR').format(totalCount)} آیتم`;
+      totalEl.textContent = formatToman(totalPrice);
+
+      if (cart.length === 0) {
+        container.innerHTML = `
+          <div class="flex h-full flex-col items-center justify-center rounded-2xl border border-dashed border-white/10 p-6 text-center">
+            <p class="text-sm font-bold text-slate-300">سبد خرید شما خالی است</p>
+            <p class="mt-1 text-xs text-slate-500">یک پکیج جم انتخاب کنید تا به سبد اضافه شود.</p>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = cart.map((item) => `
+        <div class="flex items-center justify-between gap-3 rounded-2xl border border-white/10 bg-slate-900/90 p-3.5">
+          <div class="min-w-0">
+            <h4 class="truncate text-sm font-bold text-white">${item.name}</h4>
+            <p class="text-xs text-orange-400">${formatToman(item.price * item.qty)}</p>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <button type="button" data-qty="${item.id}" data-delta="-1" class="h-8 w-8 rounded-lg border border-white/10 bg-white/5 text-sm font-bold text-white hover:bg-white/15">-</button>
+            <span class="w-6 text-center text-xs font-extrabold text-white">${new Intl.NumberFormat('fa-IR').format(item.qty)}</span>
+            <button type="button" data-qty="${item.id}" data-delta="1" class="h-8 w-8 rounded-lg border border-white/10 bg-white/5 text-sm font-bold text-white hover:bg-white/15">+</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function openCart() {
+      document.getElementById('cartBackdrop').classList.remove('hidden');
+      document.getElementById('cartDrawer').classList.remove('-translate-x-full');
+    }
+
+    function closeCart() {
+      document.getElementById('cartBackdrop').classList.add('hidden');
+      document.getElementById('cartDrawer').classList.add('-translate-x-full');
+    }
+
+    function copyText(text, successMsg) {
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand('copy');
+        showToast(successMsg);
+      } catch (err) {
+        showToast('امکان کپی خودکار وجود ندارد.');
+      } finally {
+        document.body.removeChild(textarea);
+      }
+    }
+
+    // Event Delegation
+    document.addEventListener('click', (e) => {
+      const addBtn = e.target.closest('[data-add-id]');
+      if (addBtn) {
+        const product = PRODUCTS.find((p) => p.id === addBtn.dataset.addId);
+        if (!product) return;
+        const existing = cart.find((item) => item.id === product.id);
+        if (existing) {
+          existing.qty += 1;
+        } else {
+          cart.push({ id: product.id, name: product.name, price: product.price, qty: 1 });
+        }
+        saveCart();
+        renderCart();
+        showToast(`${product.name} به سبد اضافه شد.`);
+        return;
+      }
+
+      const qtyBtn = e.target.closest('[data-qty]');
+      if (qtyBtn) {
+        const id = qtyBtn.dataset.qty;
+        const delta = Number(qtyBtn.dataset.delta);
+        const item = cart.find((i) => i.id === id);
+        if (!item) return;
+        item.qty += delta;
+        if (item.qty <= 0) {
+          cart = cart.filter((i) => i.id !== id);
+        }
+        saveCart();
+        renderCart();
+        return;
+      }
+
+      const catBtn = e.target.closest('.category-btn');
+      if (catBtn) {
+        activeCategory = catBtn.dataset.category;
+        document.querySelectorAll('.category-btn').forEach((btn) => {
+          const active = btn.dataset.category === activeCategory;
+          btn.className = active
+            ? 'category-btn rounded-xl bg-orange-500 px-4 py-2 text-xs font-extrabold text-slate-950 sm:text-sm'
+            : 'category-btn rounded-xl border border-white/10 bg-slate-900/80 px-4 py-2 text-xs font-bold text-slate-300 hover:border-orange-400/40 sm:text-sm';
+        });
+        renderProducts();
+        return;
+      }
+
+      if (e.target.closest('[data-action="copy-card"]')) {
+        copyText(CARD_NUMBER, 'شماره کارت پرداخت کپی شد.');
+      }
+    });
+
+    document.getElementById('openCartBtn').addEventListener('click', openCart);
+    document.getElementById('closeCartBtn').addEventListener('click', closeCart);
+    document.getElementById('cartBackdrop').addEventListener('click', closeCart);
+
+    document.getElementById('saveUidBtn').addEventListener('click', () => {
+      const input = document.getElementById('playerUidInput');
+      const status = document.getElementById('uidStatus');
+      playerUid = input.value.trim();
+      try {
+        localStorage.setItem('gem_captain_uid', playerUid);
+      } catch (err) {
+        console.error(err);
+      }
+      if (playerUid) {
+        status.textContent = `UID ثبت شد: ${playerUid}`;
+        status.classList.remove('hidden');
+        showToast('شناسه کاربری (UID) ذخیره شد.');
+      } else {
+        status.classList.add('hidden');
+        showToast('لطفاً UID معتبر وارد کنید.');
+      }
+    });
+
+    document.getElementById('copyOrderSummaryBtn').addEventListener('click', () => {
+      if (cart.length === 0) {
+        showToast('سبد خرید خالی است.');
+        return;
+      }
+      const lines = cart.map((i) => `- ${i.name} × ${i.qty} (${formatToman(i.price * i.qty)})`);
+      const total = cart.reduce((sum, i) => sum + i.price * i.qty, 0);
+      const summary = [
+        'سفارش GEM_CAPTAIN_IR:',
+        playerUid ? `UID: ${playerUid}` : 'UID: وارد نشده',
+        ...lines,
+        `جمع کل: ${formatToman(total)}`,
+        HELPER_NOTE,
+      ].join('\n');
+      copyText(summary, 'متن سفارش کپی شد.');
+    });
+
+    // Initial render
+    if (playerUid) {
+      document.getElementById('playerUidInput').value = playerUid;
+      const status = document.getElementById('uidStatus');
+      status.textContent = `UID ثبت شد: ${playerUid}`;
+      status.classList.remove('hidden');
+    }
+    renderProducts();
+    renderCart();
+  </script>
+</body>
+</html>
